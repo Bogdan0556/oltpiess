@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLT PIESS SRL — Stocare de energie</title>
+<meta name="description" content="OLT PIESS SRL — dezvoltare de sisteme de stocare a energiei electrice (BESS) racordate la surse regenerabile, în județul Olt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0E1922;
+  --petrol-2:#152431;
+  --petrol-3:#1D3040;
+  --brass:#5E8CA6;
+  --brass-2:#9DBACD;
+  --brass-lo:#37515F;
+  --mint:#7FA8BD;
+  --bone:#E7ECEF;
+  --paper:#EDF0F2;
+  --mute:#83939F;
+  --line:rgba(231,236,239,0.12);
+  --line-2:rgba(231,236,239,0.06);
+  --serif:"IBM Plex Sans",system-ui,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--petrol);
+  color:var(--bone);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--brass);color:var(--petrol)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--brass);
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--brass);opacity:.7}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;
+  transition:background .4s ease,border-color .4s ease,padding .4s ease;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(10,22,24,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:14px 32px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:23px;letter-spacing:.01em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);flex:none}
+.brand b{font-weight:600;letter-spacing:.01em}
+.brand span{color:var(--brass)}
+.navlinks{display:flex;gap:34px;font-size:13.5px;color:var(--mute);letter-spacing:.02em}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--brass);transition:width .3s}
+.navlinks a:hover{color:var(--bone)}
+.navlinks a:hover::after{width:100%}
+.navcta{
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  border:1px solid var(--brass-lo);color:var(--brass-2);
+  padding:9px 16px;border-radius:2px;transition:.25s;
+}
+.navcta:hover{background:var(--brass);color:var(--petrol);border-color:var(--brass)}
+.menu-btn{display:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .glow{
+  position:absolute;width:900px;height:900px;border-radius:50%;
+  top:-30%;right:-15%;
+  background:radial-gradient(circle,rgba(94,140,166,.07),rgba(94,140,166,0) 60%);
+  filter:blur(24px);
+}
+.hero-bg .glow2{
+  position:absolute;width:700px;height:700px;border-radius:50%;
+  bottom:-35%;left:-12%;
+  background:radial-gradient(circle,rgba(94,140,166,.05),rgba(94,140,166,0) 62%);
+}
+.grid-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(40px,5.8vw,78px);
+  line-height:1.05;
+  letter-spacing:-.025em;
+  margin:26px 0 26px;
+}
+.hero h1 em{font-style:normal;font-weight:700;color:var(--brass-2)}
+.hero .lede{font-size:18px;color:var(--mute);max-width:36ch;line-height:1.65}
+.hero-actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  padding:15px 26px;border-radius:2px;transition:.28s;
+}
+.btn-primary{background:var(--brass);color:var(--petrol);font-weight:700}
+.btn-primary:hover{background:var(--brass-2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--brass);color:var(--brass-2)}
+.btn svg{width:15px;height:15px}
+
+/* charge gauge panel */
+.gauge{
+  border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--petrol-2),var(--petrol));
+  border-radius:6px;padding:34px 34px 30px;
+  position:relative;overflow:hidden;
+}
+.gauge::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.4}
+.gauge-label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gauge-label .live{display:flex;align-items:center;gap:7px;color:var(--mint)}
+.gauge-label .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.gauge-num{font-family:var(--serif);font-weight:600;font-size:clamp(48px,6.4vw,64px);line-height:1;margin:18px 0 4px;letter-spacing:-.02em}
+.gauge-num small{font-size:26px;color:var(--brass);font-family:var(--sans);font-weight:600}
+.gauge-sub{font-size:13.5px;color:var(--mute);margin-bottom:24px}
+.bar{height:10px;border-radius:20px;background:var(--petrol-3);overflow:hidden;position:relative;border:1px solid var(--line-2)}
+.bar-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--brass-lo),var(--brass));transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.gauge-foot{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.05em}
+
+/* ---------- MARQUEE STATS ---------- */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--petrol-2)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:44px 32px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .k{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,46px);line-height:1;color:var(--brass-2);letter-spacing:-.02em}
+.stat .k b{font-family:var(--sans);font-size:.42em;font-weight:600;color:var(--brass);vertical-align:middle;margin-left:4px}
+.stat .l{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px}
+
+/* ---------- SECTION SHELL ---------- */
+.section{padding:120px 0;position:relative}
+.section-head{max-width:720px;margin-bottom:64px}
+.section-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,46px);line-height:1.12;margin:22px 0 20px;letter-spacing:-.025em}
+.section-head p{color:var(--mute);font-size:16.5px;max-width:52ch}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cap{background:var(--petrol);padding:38px 34px;transition:background .3s}
+.cap:hover{background:var(--petrol-2)}
+.cap .n{font-family:var(--mono);font-size:12px;color:var(--brass);letter-spacing:.1em}
+.cap h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:16px 0 12px;line-height:1.22;letter-spacing:-.01em}
+.cap p{color:var(--mute);font-size:14.5px;line-height:1.6}
+
+/* ---------- PROJECTS ---------- */
+.proj{border:1px solid var(--line);border-radius:8px;background:linear-gradient(165deg,var(--petrol-2),var(--petrol));margin-bottom:28px;overflow:hidden;transition:border-color .35s}
+.proj:hover{border-color:var(--brass-lo)}
+.proj-top{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;padding:44px 48px 36px}
+.proj-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.proj-meta .tag{border:1px solid var(--brass-lo);padding:4px 10px;border-radius:20px;color:var(--brass-2)}
+.proj h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,34px);line-height:1.14;margin:20px 0 16px;letter-spacing:-.02em}
+.proj .loc{color:var(--mute);font-size:15px;margin-bottom:8px;display:flex;gap:8px}
+.proj .loc svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--brass)}
+.proj-meter{align-self:center}
+.proj-meter .cap-num{font-family:var(--serif);font-weight:600;font-size:50px;line-height:1;color:var(--brass-2);letter-spacing:-.02em}
+.proj-meter .cap-num small{font-size:20px;color:var(--mute);font-family:var(--sans)}
+.proj-meter .cap-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:10px 0 14px}
+.pmeter{height:8px;background:var(--petrol-3);border-radius:20px;overflow:hidden;border:1px solid var(--line-2)}
+.pmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass-lo),var(--brass));border-radius:20px;transition:width 2s cubic-bezier(.2,.7,.2,1)}
+.pmeter-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:9px}
+
+.proj-figures{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.fig{padding:24px 48px;border-right:1px solid var(--line)}
+.fig:last-child{border-right:none}
+.fig .fk{font-family:var(--sans);font-size:20px;font-weight:600;color:var(--bone)}
+.fig .fl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+
+.proj-docs{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.doc{
+  flex:1 1 200px;background:var(--petrol);padding:20px 24px;
+  display:flex;align-items:center;gap:14px;transition:background .25s;
+  font-size:14px;
+}
+.doc:hover{background:var(--petrol-3)}
+.doc .ic{width:34px;height:34px;border-radius:4px;border:1px solid var(--brass-lo);display:flex;align-items:center;justify-content:center;flex:none;color:var(--brass)}
+.doc .ic svg{width:16px;height:16px}
+.doc .dt{line-height:1.3}
+.doc .dt b{font-weight:600;display:block}
+.doc .dt span{font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.06em}
+.doc .arw{margin-left:auto;color:var(--mute);transition:.25s}
+.doc:hover .arw{color:var(--brass);transform:translateX(3px)}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--paper);color:var(--petrol);border-radius:0}
+.contact .eyebrow{color:var(--brass-lo)}
+.contact .eyebrow::before{background:var(--brass-lo)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.2vw,50px);line-height:1.08;margin:22px 0 22px;letter-spacing:-.025em}
+.contact h2 em{font-style:normal;font-weight:700;color:var(--brass-lo)}
+.contact .intro{color:#4a5754;font-size:16.5px;max-width:44ch}
+.cinfo{display:flex;flex-direction:column;gap:2px;border-top:1px solid rgba(10,22,24,.14)}
+.crow{display:flex;gap:20px;padding:22px 4px;border-bottom:1px solid rgba(10,22,24,.14);align-items:center}
+.crow .ci{width:42px;height:42px;border-radius:50%;border:1px solid rgba(10,22,24,.2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--brass-lo)}
+.crow .ci svg{width:18px;height:18px}
+.crow .cl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6a7774}
+.crow .cv{font-size:17px;color:var(--petrol);margin-top:3px}
+.crow a.cv:hover{color:var(--brass-lo)}
+
+/* ---------- FOOTER ---------- */
+.foot{background:var(--petrol);padding:70px 0 44px;border-top:1px solid var(--line)}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.foot .brand{font-size:26px}
+.foot-tag{color:var(--mute);font-size:14px;max-width:34ch;margin-top:16px}
+.foot-links{display:flex;gap:56px;flex-wrap:wrap}
+.foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+.foot-col a{display:block;color:var(--mute);font-size:14.5px;padding:5px 0;transition:color .2s}
+.foot-col a:hover{color:var(--bone)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--mute)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:940px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .proj-top{grid-template-columns:1fr;gap:28px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .navlinks{display:none}
+}
+@media(max-width:680px){
+  .wrap{padding:0 20px}
+  .nav{padding:16px 20px}
+  .nav.scrolled{padding:12px 20px}
+  .navcta{display:none}
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .caps{grid-template-columns:1fr}
+  .proj-top{padding:32px 26px}
+  .proj-figures{grid-template-columns:1fr}
+  .fig{border-right:none;border-bottom:1px solid var(--line);padding:20px 26px}
+  .doc{flex:1 1 100%}
+  .section{padding:84px 0}
+  .foot-top{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .bar-fill,.pmeter i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><span class="dot"></span><b>OLT&nbsp;<span>PIESS</span></b></a>
+  <div class="navlinks">
+    <a href="#proiecte">Proiecte</a>
+    <a href="#capabilitati">Ce facem</a>
+    <a href="#documente">Documente</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="navcta" href="#contact">Date de contact</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <div class="glow"></div>
+    <div class="glow2"></div>
+    <svg class="grid-svg" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="g" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M64 0H0V64" fill="none" stroke="rgba(236,238,231,0.05)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g)"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal">Stocare de energie · Județul Olt</span>
+        <h1 class="reveal">Energia curată,<br>păstrată pentru <em>vârful</em> de sarcină.</h1>
+        <p class="lede reveal">OLT PIESS SRL dezvoltă sisteme de stocare a energiei electrice (BESS) racordate direct la surse regenerabile — preluăm energia produsă și o injectăm în rețea exact când e nevoie de ea.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#proiecte">Vezi proiectele
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#documente">Documente & anunțuri</a>
+        </div>
+      </div>
+      <div class="gauge reveal">
+        <div class="gauge-label">
+          <span>Capacitate instalată</span>
+          <span class="live">Piatra-Olt</span>
+        </div>
+        <div class="gauge-num" data-count="12.03">0.00<small> MWh</small></div>
+        <div class="gauge-sub">Capacitate nouă de stocare — CEF Piatra-Olt</div>
+        <div class="bar"><div class="bar-fill" data-fill="88"></div></div>
+        <div class="gauge-foot"><span>STARE DE ÎNCĂRCARE</span><span data-pct="88">0%</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="k" data-count="12.03">0.00<b>MWh</b></div>
+        <div class="l">Capacitate nouă instalată</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k" data-count="75">0<b>%</b></div>
+        <div class="l">Energie absorbită din regenerabil</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">15,03<b>mil. lei</b></div>
+        <div class="l">Valoare proiect (TVA inclus)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="section" id="capabilitati">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ce facem</span>
+      <h2>Infrastructură care leagă producția regenerabilă de rețea.</h2>
+      <p>Proiectăm, punem în funcțiune și racordăm sisteme de stocare a energiei — o punte între momentul în care energia curată este produsă și momentul în care rețeaua chiar o cere.</p>
+    </div>
+    <div class="caps reveal">
+      <div class="cap">
+        <div class="n">01</div>
+        <h3>Sisteme BESS racordate la SEN</h3>
+        <p>Capacități noi de stocare a energiei electrice, integrate în Sistemul Energetic Național și dimensionate pentru fiabilitate pe termen lung.</p>
+      </div>
+      <div class="cap">
+        <div class="n">02</div>
+        <h3>Preluare din surse regenerabile</h3>
+        <p>Absorbim energia generată de sursele regenerabile ale beneficiarului și o stocăm pentru valorificare ulterioară, fără pierderi în perioadele de supraproducție.</p>
+      </div>
+      <div class="cap">
+        <div class="n">03</div>
+        <h3>Injectare la vârf de sarcină</h3>
+        <p>Livrăm energia stocată înapoi în rețea exact în intervalele de vârf, când cererea și valoarea ei sunt maxime.</p>
+      </div>
+      <div class="cap">
+        <div class="n">04</div>
+        <h3>Punere în funcțiune și racordare</h3>
+        <p>Construcția, punerea în funcțiune și racordarea efectivă a instalației la capacitatea de producție existentă, până la stadiul complet de operare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="proiecte" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Proiecte & proceduri</span>
+      <h2>Două capacități de stocare, în derulare.</h2>
+      <p>Fiecare proiect include anunțul de participare, caietul de sarcini și documentele contractuale — disponibile mai jos pentru consultare.</p>
+    </div>
+
+    <!-- Project 1 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <div>
+          <div class="proj-meta">
+            <span class="tag">În derulare</span>
+            <span>Finanțare nerambursabilă 20,82%</span>
+          </div>
+          <h3>Instalare capacitate de stocare — CEF Piatra-Olt</h3>
+          <div class="loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Piatra-Olt, jud. Olt · CF 58422 · Tarlaua 127, Parcela 1</span>
+          </div>
+          <p style="color:var(--mute);font-size:14.5px;margin-top:6px;max-width:46ch">Construcția, punerea în funcțiune și racordarea efectivă a BESS la capacitatea existentă de producere a energiei din surse regenerabile.</p>
+        </div>
+        <div class="proj-meter">
+          <div class="cap-num" data-count="12.03">0.00<small> MWh</small></div>
+          <div class="cap-lbl">Capacitate nouă instalată</div>
+          <div class="pmeter"><i data-fill="75"></i></div>
+          <div class="pmeter-lbl"><span>ENERGIE ABSORBITĂ ANUAL</span><span data-pct="75">0%</span></div>
+        </div>
+      </div>
+      <div class="proj-figures">
+        <div class="fig"><div class="fk">12.632.461,19 lei</div><div class="fl">Valoare totală fără TVA</div></div>
+        <div class="fig"><div class="fk">15.032.628,81 lei</div><div class="fl">Valoare totală cu TVA</div></div>
+        <div class="fig"><div class="fk">2.630.257,77 lei</div><div class="fl">Finanțare nerambursabilă</div></div>
+      </div>
+      <div class="proj-docs">
+        <a class="doc" href="https://www.oltpiess.ro/AP.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Anunț de participare</b><span>AP.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/CS3.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Caiet de sarcini</b><span>CS3.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/C2.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Draft de contract</b><span>C2.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/A1.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Rezultatul procedurii</b><span>A1.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/R1.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Raport final</b><span>R1.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="proj reveal">
+      <div class="proj-top">
+        <div>
+          <div class="proj-meta">
+            <span class="tag">Anunț CS02</span>
+            <span>16.02.2026</span>
+          </div>
+          <h3>Amplasare sistem de stocare a energiei — Oporelu</h3>
+          <div class="loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Comuna Oporelu, jud. Olt · Extravilan · T2, P6/1, 6/2, 6/3</span>
+          </div>
+          <p style="color:var(--mute);font-size:14.5px;margin-top:6px;max-width:48ch">Construirea unei capacități noi de stocare, pentru preluarea energiei generate din surse regenerabile și valorificarea ei prin injectare în SEN la vârf de sarcină.</p>
+        </div>
+        <div class="proj-meter">
+          <div class="cap-num" style="color:var(--brass-2)">SEN</div>
+          <div class="cap-lbl">Injectare la vârf de sarcină</div>
+          <div class="pmeter"><i data-fill="100"></i></div>
+          <div class="pmeter-lbl"><span>PROCEDURĂ DESCHISĂ</span><span>Documente ↓</span></div>
+        </div>
+      </div>
+      <div class="proj-docs">
+        <a class="doc" href="https://www.oltpiess.ro/APO2.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Anunț de participare</b><span>APO2.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/CSO2.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Caiet de sarcini</b><span>CSO2.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+        <a class="doc" href="https://www.oltpiess.ro/DC2.pdf" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="dt"><b>Draft de contract</b><span>DC2.pdf</span></span>
+          <span class="arw">↗</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- DOCUMENTE anchor helper -->
+<span id="documente"></span>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Contact</span>
+        <h2>Discutăm despre <em>proiectul</em> tău de stocare.</h2>
+        <p class="intro">Pentru participare la proceduri, clarificări sau colaborare, ne găsești la datele de mai jos. Documentele fiecărei proceduri sunt publice și accesibile în secțiunea de proiecte.</p>
+      </div>
+      <div class="cinfo reveal">
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><div class="cl">Sediu</div><div class="cv">Slatina, str. General Aurel Aldea nr. 23, jud. Olt</div></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div><div class="cl">Telefon</div><a class="cv" href="tel:0753030300">0753.03.03.00</a></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+          <div><div class="cl">Email</div><a class="cv" href="mailto:olt_piess@yahoo.com">olt_piess@yahoo.com</a></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span>
+          <div><div class="cl">Web</div><a class="cv" href="https://www.oltpiess.ro" target="_blank" rel="noopener">www.oltpiess.ro</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#top"><span class="dot"></span><b>OLT&nbsp;<span>PIESS</span></b></a>
+        <p class="foot-tag">Dezvoltare de sisteme de stocare a energiei electrice racordate la surse regenerabile, în județul Olt.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Navigare</h4>
+          <a href="#proiecte">Proiecte</a>
+          <a href="#capabilitati">Ce facem</a>
+          <a href="#documente">Documente</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="tel:0753030300">0753.03.03.00</a>
+          <a href="mailto:olt_piess@yahoo.com">olt_piess@yahoo.com</a>
+          <a href="https://www.oltpiess.ro" target="_blank" rel="noopener">www.oltpiess.ro</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 OLT PIESS SRL — Toate drepturile rezervate</span>
+      <span>Slatina · Județul Olt · România</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav background on scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40)},{passive:true});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Reveal on scroll
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Count-up + meter fill, triggered when in view
+function animateEl(el){
+  // number count
+  const tgt=el.querySelector('[data-count]')||(el.hasAttribute('data-count')?el:null);
+  if(el.hasAttribute('data-count')){
+    const to=parseFloat(el.dataset.count);
+    const dec=(el.dataset.count.indexOf('.')>-1)?2:0;
+    const suffix=el.querySelector('b,small');
+    const suffHTML=suffix?suffix.outerHTML:'';
+    if(reduce){el.innerHTML=to.toLocaleString('ro-RO',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffHTML;}
+    else{
+      let t0=null;const dur=1600;
+      const step=(ts)=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1);const e=1-Math.pow(1-p,3);
+        const val=(to*e).toLocaleString('ro-RO',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+        el.innerHTML=val+suffHTML;
+        if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    }
+  }
+  // bars
+  el.querySelectorAll('[data-fill]').forEach(b=>{b.style.width=b.dataset.fill+'%';});
+  // percent labels
+  el.querySelectorAll('[data-pct]').forEach(p=>{
+    const to=parseInt(p.dataset.pct);
+    if(reduce){p.textContent=to+'%';return;}
+    let t0=null;const dur=1800;
+    const step=(ts)=>{if(!t0)t0=ts;const pr=Math.min((ts-t0)/dur,1);const e=1-Math.pow(1-pr,3);
+      p.textContent=Math.round(to*e)+'%';if(pr<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+}
+const io2=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){animateEl(e.target);io2.unobserve(e.target)}})
+},{threshold:.4});
+document.querySelectorAll('[data-count],.gauge,.proj-meter,.stat').forEach(el=>io2.observe(el));
+</script>
+</body>
+</html>
